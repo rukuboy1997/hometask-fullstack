@@ -239,3 +239,37 @@ PORT=3003 npm run dev
 ## License
 
 MIT — for learning and assessment purposes.
+
+## Changes
+
+### Persistence
+- Added `services/persistence.service.js` to persist blockchain state to disk.
+- Blockchain state now survives server restarts (chain + pending transactions).
+- Automatic saves triggered after:
+  - Adding a new transaction (`addTransaction`)
+  - Successful mining (`minePendingTransactions`)
+- Handles missing or corrupt files gracefully — server never crashes.
+
+### Models
+- Updated `models/index.js` to load persisted blockchain on startup.
+- Added deserialization to restore `Block` and `Transaction` instances, ensuring methods like `isValid` and `hasValidTransactions` work.
+- Demo data only seeded if no saved state exists.
+- Fixed old persisted data compatibility with new class methods.
+
+### Controllers
+- `transaction.controller.js` search endpoint now converts `startDate`/`endDate` to timestamps before filtering.
+- Added proper validation for all search filters.
+
+### Frontend
+- Fixed `TransactionSearch` component:
+  - Sends date filters as timestamps.
+- Added top margin/padding to transaction search card for better UI spacing.
+
+### Environment Variables
+- No new env vars added; uses existing `config.js` for blockchain settings.
+
+### Known Limitations / Trade-offs
+- Persistence uses synchronous file I/O (`fs.writeFileSync`) which can block the event loop under heavy load.
+- Old saved blockchain files (pre-deserialization fix) may require clearing `blockchain.json`.
+- Mining reward transactions (`fromAddress = null`) bypass signature validation.
+- Demo data only seeded if no saved state exists, otherwise existing chain is loaded.
