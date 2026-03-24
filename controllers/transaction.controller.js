@@ -1,6 +1,7 @@
 const { blockchain, Transaction } = require('../models');
 const { sendSuccess, sendCreated, sendError } = require('../utils/response');
 const { isValidAddress, isValidAmount, sanitizeAddress, sanitizeAmount } = require('../utils/validator');
+const persistence = require('../services/persistence.service');
 
 const addTransaction = (req, res, next) => {
   try {
@@ -21,6 +22,7 @@ const addTransaction = (req, res, next) => {
     );
 
     blockchain.addTransaction(transaction);
+    persistence.save(blockchain);
 
     sendCreated(res, {
       message: 'Transaction added to pending pool',
