@@ -22,6 +22,25 @@ export const mineBlock = (miningRewardAddress = 'miner1') =>
 export const fetchBalance = (address) =>
   client.get(ENDPOINTS.balance(address));
 
+export const searchTransactions = (filters) => {
+
+  // Backend expects timestamps, convert HTML date inputs
+
+  const params = { ...filters };
+
+  // Convert startDate to timestamp if provided
+  if (filters.startDate) {
+    params.startDate = new Date(filters.startDate).getTime();
+  }
+
+  // Convert endDate to timestamp if provided
+  if (filters.endDate) {
+    params.endDate = new Date(filters.endDate).getTime();
+  }
+
+  return client.get(ENDPOINTS.SEARCH, { params });
+};
+
 export const fetchDashboard = () =>
   Promise.all([fetchChain(), fetchStats()]).then(([chainData, statsData]) => ({
     chainData,

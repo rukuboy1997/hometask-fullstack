@@ -6,6 +6,7 @@ const ENDPOINTS = {
   TRANSACTIONS: `${BASE}/transactions`,
   TRANSACTIONS_PENDING: `${BASE}/transactions/pending`,
   TRANSACTIONS_ALL: `${BASE}/transactions/all`,
+  SEARCH: `${BASE}/transactions/search`,
   MINE: `${BASE}/mine`,
   STATS: `${BASE}/stats`,
   balance: (address) => `${BASE}/balance/${encodeURIComponent(address)}`,

@@ -5,6 +5,7 @@ import BlockchainViewer from './components/BlockchainViewer';
 import TransactionForm from './components/TransactionForm';
 import StatsPanel from './components/StatsPanel';
 import Header from './components/Header';
+import TransactionSearch from './components/TransactionSearch';
 
 import useBlockchain from './hooks/useBlockchain';
 import { mineBlock } from './api/blockchain.api';
@@ -44,6 +45,7 @@ function App() {
           <div className="left-panel">
             <StatsPanel stats={stats} onMine={handleMine} />
             <TransactionForm onTransactionAdded={refresh} />
+            <TransactionSearch />
           </div>
 
           <div className="right-panel">
